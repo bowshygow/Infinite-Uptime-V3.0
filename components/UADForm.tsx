@@ -112,7 +112,7 @@ export default function UADForm({ value, onChange, salesOrder }: UADFormProps) {
             type="text"
             value={formData.uadId}
             onChange={(e) => updateFormData({ uadId: e.target.value })}
-            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+            className="form-input"
           />
         </div>
         <div>
@@ -121,7 +121,7 @@ export default function UADForm({ value, onChange, salesOrder }: UADFormProps) {
             type="text"
             value={formData.soId}
             disabled
-            className="mt-1 block w-full rounded-md border-gray-300 bg-gray-100 shadow-sm"
+            className="form-input"
           />
         </div>
       </div>
@@ -136,7 +136,7 @@ export default function UADForm({ value, onChange, salesOrder }: UADFormProps) {
             onChange={(e) => updateFormData({ startDate: e.target.value })}
             min={salesOrder?.startDate}
             max={salesOrder?.endDate}
-            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+            className="form-input"
           />
         </div>
         <div>
@@ -147,7 +147,7 @@ export default function UADForm({ value, onChange, salesOrder }: UADFormProps) {
             onChange={(e) => updateFormData({ endDate: e.target.value })}
             min={salesOrder?.startDate}
             max={salesOrder?.endDate}
-            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+            className="form-input"
           />
         </div>
       </div>

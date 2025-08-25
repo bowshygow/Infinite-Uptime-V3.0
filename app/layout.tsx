@@ -23,11 +23,11 @@ export default function RootLayout({
               <div className="flex justify-between items-center py-6">
                 <div className="flex items-center">
                   <h1 className="text-2xl font-bold text-gray-900">
-                    UAD Invoicing System
+                    Infinite Uptime V3.0
                   </h1>
                 </div>
                 <div className="text-sm text-gray-500">
-                  Calculation Spec v1.0
+                  UAD Calculation & Zoho Books Integration
                 </div>
               </div>
             </div>

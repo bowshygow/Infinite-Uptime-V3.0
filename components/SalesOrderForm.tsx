@@ -114,7 +114,7 @@ export default function SalesOrderForm({ value, onChange }: SalesOrderFormProps)
             type="text"
             value={formData.soId}
             onChange={(e) => updateFormData({ soId: e.target.value })}
-            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+            className="form-input"
           />
         </div>
         <div>
@@ -123,7 +123,7 @@ export default function SalesOrderForm({ value, onChange }: SalesOrderFormProps)
             type="text"
             value={formData.customerId}
             onChange={(e) => updateFormData({ customerId: e.target.value })}
-            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+            className="form-input"
           />
         </div>
       </div>
@@ -136,7 +136,7 @@ export default function SalesOrderForm({ value, onChange }: SalesOrderFormProps)
             type="date"
             value={formData.startDate}
             onChange={(e) => updateFormData({ startDate: e.target.value })}
-            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+            className="form-input"
           />
         </div>
         <div>
@@ -145,7 +145,7 @@ export default function SalesOrderForm({ value, onChange }: SalesOrderFormProps)
             type="date"
             value={formData.endDate}
             onChange={(e) => updateFormData({ endDate: e.target.value })}
-            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+            className="form-input"
           />
         </div>
       </div>
@@ -157,7 +157,7 @@ export default function SalesOrderForm({ value, onChange }: SalesOrderFormProps)
           <select
             value={formData.billingCycle}
             onChange={(e) => updateFormData({ billingCycle: e.target.value as BillingCycle })}
-            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+            className="form-select"
           >
             {Object.values(BillingCycle).map(cycle => (
               <option key={cycle} value={cycle}>{cycle}</option>
@@ -173,7 +173,7 @@ export default function SalesOrderForm({ value, onChange }: SalesOrderFormProps)
               max="31"
               value={formData.billingDay || 1}
               onChange={(e) => updateFormData({ billingDay: parseInt(e.target.value) })}
-              className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+              className="form-input"
             />
           </div>
         )}
@@ -214,7 +214,7 @@ export default function SalesOrderForm({ value, onChange }: SalesOrderFormProps)
                     type="text"
                     value={item.productId}
                     onChange={(e) => updateLineItem(index, { productId: e.target.value })}
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                    className="form-input"
                   />
                 </div>
                 <div>
@@ -224,7 +224,7 @@ export default function SalesOrderForm({ value, onChange }: SalesOrderFormProps)
                     min="0"
                     value={item.qtySO}
                     onChange={(e) => updateLineItem(index, { qtySO: parseInt(e.target.value) })}
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                    className="form-input"
                   />
                 </div>
                 <div>
@@ -235,7 +235,7 @@ export default function SalesOrderForm({ value, onChange }: SalesOrderFormProps)
                     step="0.01"
                     value={item.ratePerUnitPerMonth}
                     onChange={(e) => updateLineItem(index, { ratePerUnitPerMonth: parseFloat(e.target.value) })}
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                    className="form-input"
                   />
                 </div>
                 <div>
@@ -243,7 +243,7 @@ export default function SalesOrderForm({ value, onChange }: SalesOrderFormProps)
                   <select
                     value={item.currency}
                     onChange={(e) => updateLineItem(index, { currency: e.target.value as Currency })}
-                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                    className="form-select"
                   >
                     {Object.values(Currency).map(currency => (
                       <option key={currency} value={currency}>{currency}</option>

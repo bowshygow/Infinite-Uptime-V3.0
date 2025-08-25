@@ -1,218 +1,171 @@
-# UAD-Based Invoicing System
+# Infinite Uptime V3.0
 
-A fullstack application implementing the UAD (Usage and Deployment) based invoicing system for Sales Orders, built with Next.js, TypeScript, and Tailwind CSS.
+A comprehensive invoicing system that combines UAD (Usage and Deployment) calculations with Zoho Books integration for seamless invoice generation.
 
 ## Features
 
-- **Complete UAD Invoicing Engine**: Implements the full specification from Calculation Spec v1.0
-- **Multiple Billing Cycles**: Supports Monthly, Quarterly, Half-Yearly, and Yearly billing
-- **Factory Support**: Optional factory allocation with quantity validation
-- **Prorated Calculations**: Calendar-aware proration for partial cycles
-- **Validation**: Comprehensive validation of dates, quantities, and relationships
-- **Test Cases**: Pre-built test cases matching the specification examples
-- **Modern UI**: Beautiful, responsive interface with detailed explanations
+### 1. UAD Calculation System
+- **Sales Order Management**: Create and manage sales orders with line items, billing cycles, and factory information
+- **UAD Processing**: Handle Usage and Deployment data with flexible date ranges
+- **Invoice Generation**: Automatically calculate invoices based on UAD data and sales order specifications
+- **Test Cases**: Pre-configured test scenarios for validation and testing
 
-## Core Functionality
+### 2. Zoho Books Integration
+- **Sales Order Fetching**: Retrieve sales orders directly from Zoho Books using their API
+- **Line Item Selection**: Choose specific line items from sales orders for invoicing
+- **Custom Fields**: Add Factory and UAD information as custom fields to generated invoices
+- **Direct Invoice Creation**: Generate invoices directly in Zoho Books with proper formatting
 
-### Billing Cycles
-- **Monthly**: Configurable billing day (1-31), auto-adjusts for month end
-- **Quarterly**: Ends on Mar 31, Jun 30, Sep 30, Dec 31
-- **Half-Yearly**: Ends on Jun 30 and Dec 31
-- **Yearly**: 12-month periods from SO start date
+## Workflow
 
-### Calculation Features
-- **Full Cycle**: 100% of monthly rate for complete cycle coverage
-- **Prorated**: Calendar-aware calculation by month/day for partial cycles
-- **Inclusive Days**: Proper day counting including start and end dates
-- **Rounding**: Financial half-up to 2 decimal places
-- **Validation**: Comprehensive error checking and validation
+### UAD Calculation Workflow
+1. **Load Test Case** or create new Sales Order and UAD data
+2. **Configure Sales Order** with line items, billing cycles, and factory information
+3. **Set UAD Parameters** including date ranges and usage data
+4. **Calculate Invoices** to generate detailed invoice breakdowns
+5. **Review Results** with comprehensive explanations and calculations
 
-### Entity Relationships
-- **Sales Order**: Master contract with line items and optional factories
-- **Factory**: Optional allocation with subset of SO products
-- **UAD**: Usage deployment with date range and product quantities
-- **Invoice**: Generated per UAD per cycle with detailed breakdown
+### Zoho Books Integration Workflow
+1. **Enter Sales Order ID** from Zoho Books
+2. **Fetch Sales Order** details automatically from Zoho Books API
+3. **Select Line Items** to include in the invoice
+4. **Enter Factory Information** as a custom field
+5. **Enter UAD Information** as a custom field
+6. **Generate Invoice** directly in Zoho Books
 
-## Getting Started
+## API Integration
 
-### Prerequisites
-- Node.js 18+ 
-- npm or yarn
+### Zoho Books API Configuration
+The system integrates with Zoho Books using the following endpoints:
 
-### Installation
+- **Authentication**: OAuth 2.0 with refresh token flow
+- **Sales Order Retrieval**: `GET /books/v3/salesorders/{id}`
+- **Invoice Creation**: `POST /books/v3/invoices`
 
-1. Clone the repository:
-```bash
-git clone <repository-url>
-cd uad-invoicing-system
-```
+### Custom Fields
+The integration automatically adds two custom fields to generated invoices:
+- **Factory**: Custom field ID `2031676000008612118`
+- **UAD**: Custom field ID `2031676000008612122`
 
+## Installation
+
+1. Clone the repository
 2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Set up environment variables:
+   ```bash
+   # Option 1: Use the setup script (recommended)
+   npm run setup
+   
+   # Option 2: Manual setup
+   cp env.example .env.local
+   # Edit .env.local with your Zoho Books credentials
+   ```
+4. Run the development server:
+   ```bash
+   npm run dev
+   ```
+
+## Configuration
+
+### Environment Variables Setup
+
+The application uses environment variables for secure configuration. Create a `.env.local` file in the root directory:
+
 ```bash
-npm install
+# Copy the example file
+cp env.example .env.local
 ```
 
-3. Run the development server:
-```bash
-npm run dev
+#### Required Environment Variables
+
+```env
+# Zoho Books API Configuration
+ZOHO_ORG_ID=your_organization_id
+ZOHO_CLIENT_ID=your_client_id
+ZOHO_CLIENT_SECRET=your_client_secret
+ZOHO_REFRESH_TOKEN=your_refresh_token
+ZOHO_REDIRECT_URI=http://www.zoho.com/books
+
+# Custom Field IDs for Factory and UAD
+ZOHO_FACTORY_CUSTOM_FIELD_ID=your_factory_field_id
+ZOHO_UAD_CUSTOM_FIELD_ID=your_uad_field_id
+
+# Application Configuration
+NEXT_PUBLIC_APP_NAME="Infinite Uptime V3.0"
+NEXT_PUBLIC_APP_VERSION="3.0.0"
 ```
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+#### Getting Zoho Books API Credentials
 
-### Available Scripts
-
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run start` - Start production server
-- `npm run lint` - Run ESLint
-- `npm run type-check` - Run TypeScript type checking
+1. **Organization ID**: Found in your Zoho Books account settings
+2. **Client ID & Secret**: Create a self-client in Zoho Developer Console
+3. **Refresh Token**: Generate using OAuth 2.0 flow
+4. **Custom Field IDs**: Create custom fields in Zoho Books and note their IDs
 
 ## Usage
 
-### 1. Load Test Cases
-Start by loading one of the predefined test cases to see the system in action:
+### UAD Calculation
+1. Navigate to the "UAD Calculation System" tab
+2. Load a test case or create new data
+3. Fill in Sales Order and UAD information
+4. Click "Calculate Invoices" to generate results
 
-- **Example 7.1**: Monthly D=15 with multiple factories
-- **Example 7.2**: Monthly D=28 across February-March
-- **Example 7.3**: Quarterly billing with partial coverage
-- **Example 7.4**: Half-yearly billing with partial coverage
-- **Simple Monthly**: Full cycle example
+### Zoho Books Integration
+1. Navigate to the "Zoho Books Integration" tab
+2. Enter a valid Zoho Books Sales Order ID
+3. Follow the step-by-step workflow
+4. Review and confirm invoice generation
 
-### 2. Create Sales Order
-Fill in the Sales Order form with:
-- Basic information (SO ID, Customer ID)
-- Date range (Start Date, End Date)
-- Billing cycle and day
-- Line items with quantities and rates
-- Optional factories with allocations
+## Technical Details
 
-### 3. Create UAD
-Fill in the UAD form with:
-- UAD ID and reference to SO
-- Date range (must be within SO window)
-- Optional factory selection
-- Product quantities (validated against SO/factory limits)
+### Architecture
+- **Frontend**: Next.js 14 with TypeScript and Tailwind CSS
+- **State Management**: React hooks with local state
+- **API Integration**: Fetch API with proper error handling
+- **UI Components**: Custom components with consistent styling
 
-### 4. Calculate Invoices
-Click "Calculate Invoices" to generate:
-- Multiple invoices per billing cycle
-- Detailed breakdowns for prorated amounts
-- Validation errors if any issues found
-- Complete calculation explanations
+### Key Components
+- `ZohoIntegration.tsx`: Main integration component with workflow management
+- `zoho-api.ts`: API service for Zoho Books integration
+- `zoho-types.ts`: TypeScript definitions for Zoho API responses
+- `UADCalculationEngine`: Core calculation logic for UAD-based invoicing
 
-## API Endpoints
+### Styling
+- **Form Inputs**: Custom CSS classes ensure proper text visibility
+- **Responsive Design**: Mobile-friendly layout with grid systems
+- **Visual Feedback**: Progress indicators and status icons
+- **Error Handling**: Clear error messages and validation
 
-### POST /api/calculate
-Calculate invoices for a UAD and Sales Order.
+## Security Considerations
 
-**Request Body:**
-```json
-{
-  "uad": {
-    "uadId": "string",
-    "soId": "string",
-    "factoryId": "string?",
-    "startDate": "YYYY-MM-DD",
-    "endDate": "YYYY-MM-DD",
-    "lineItems": [
-      {
-        "productId": "string",
-        "qtyUAD": "number"
-      }
-    ]
-  },
-  "salesOrder": {
-    "soId": "string",
-    "customerId": "string",
-    "startDate": "YYYY-MM-DD",
-    "endDate": "YYYY-MM-DD",
-    "billingCycle": "Monthly|Quarterly|HalfYearly|Yearly",
-    "billingDay": "number?",
-    "lineItems": [
-      {
-        "productId": "string",
-        "qtySO": "number",
-        "ratePerUnitPerMonth": "number",
-        "currency": "INR|USD|EUR"
-      }
-    ],
-    "factories": [
-      {
-        "factoryId": "string",
-        "soId": "string",
-        "name": "string",
-        "lineItems": [
-          {
-            "productId": "string",
-            "qtyFactory": "number"
-          }
-        ]
-      }
-    ]
-  }
-}
-```
+1. **API Credentials**: Store sensitive credentials in environment variables
+2. **Token Management**: Automatic token refresh with proper expiry handling
+3. **Input Validation**: Client-side validation for all user inputs
+4. **Error Handling**: Graceful error handling without exposing sensitive information
 
-**Response:**
-```json
-{
-  "success": true,
-  "data": {
-    "invoices": [...],
-    "explanations": [...],
-    "errors": [...]
-  }
-}
-```
+## Troubleshooting
 
-## Architecture
+### Common Issues
+1. **Text Visibility**: All form inputs use custom CSS classes for proper contrast
+2. **API Errors**: Check Zoho Books API credentials and network connectivity
+3. **Token Expiry**: The system automatically refreshes access tokens
+4. **Line Item Selection**: Ensure selected items have available quantity for invoicing
 
-### Core Components
-
-- **`lib/types.ts`**: TypeScript types and Zod schemas
-- **`lib/calculation-engine.ts`**: Core calculation logic
-- **`components/SalesOrderForm.tsx`**: Sales Order input form
-- **`components/UADForm.tsx`**: UAD input form with validation
-- **`components/InvoiceResults.tsx`**: Results display with explanations
-- **`components/TestCases.tsx`**: Pre-built test cases
-
-### Key Algorithms
-
-1. **Cycle Generation**: Determines billing cycle end dates
-2. **Overlap Calculation**: Finds intersection of UAD, SO, and cycle periods
-3. **Proration**: Calendar-aware month-by-month calculation
-4. **Validation**: Comprehensive business rule checking
-
-## Validation Rules
-
-- UAD dates must be within SO date window
-- UAD products must exist in SO (and factory if specified)
-- UAD quantities cannot exceed SO/factory allocations
-- Start date must be before end date
-- All required fields must be provided
-
-## Test Cases
-
-The application includes test cases that match the specification examples:
-
-- **Example 7.1**: Should generate ₹68,010.75 for UAD-X1
-- **Example 7.2**: Should handle February-March transition correctly
-- **Example 7.3**: Should generate ₹52,309.90 for quarterly partial
-- **Example 7.4**: Should generate ₹143,333.33 for half-yearly partial
+### Debug Mode
+Enable browser developer tools to view API requests and responses for debugging.
 
 ## Contributing
 
 1. Fork the repository
 2. Create a feature branch
 3. Make your changes
-4. Add tests if applicable
+4. Test thoroughly
 5. Submit a pull request
 
 ## License
 
-This project is licensed under the MIT License.
-
-## Support
-
-For questions or issues, please refer to the Calculation Spec v1.0 document or create an issue in the repository.
+This project is proprietary software for Infinite Uptime V3.0.
 

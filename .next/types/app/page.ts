@@ -1,4 +1,4 @@
-// File: C:\Code\New folder\Infinite Uptime V3.0\app\page.tsx
+// File: C:\Code\Infinite Uptime\Infinite Uptime V3.0\app\page.tsx
 import * as entry from '../../../app/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 
